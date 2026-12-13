@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Siddhant Agarwal is an independent AI researcher working on multimodal AI reliability: whether models genuinely use every input, remain grounded in the available evidence, and know when that evidence is not enough.">
+  <meta property="og:title" content="Siddhant Agarwal — AI Research">
+  <meta property="og:description" content="Research in multimodal AI reliability.">
+  <meta property="og:type" content="website">
+  <title>Siddhant Agarwal — AI Research</title>
+  <style>
+    :root {
+      --paper: #f6f5f0;
+      --paper-2: #eeeee7;
+      --ink: #182722;
+      --muted: #64736c;
+      --line: #d9ddd4;
+      --green: #315c4b;
+      --green-2: #e3ebe4;
+      --gold: #a96f3f;
+      --white: #fffefa;
+      --shadow: 0 18px 50px rgba(24, 39, 34, .08);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b87948; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(246,245,240,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(217,221,212,.85);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      text-decoration: none; font-family: var(--serif); font-size: 21px;
+      font-weight: 700; letter-spacing: -.035em; white-space: nowrap;
+    }
+    .brand span { color: var(--green); }
+    .navlinks { display: flex; align-items: center; gap: 25px; }
+    .navlinks a {
+      text-decoration: none; color: var(--muted); font-size: 12px;
+      text-transform: uppercase; letter-spacing: .11em; font-weight: 700;
+      transition: color .2s ease;
+    }
+    .navlinks a:hover { color: var(--green); }
+    .nav-cta {
+      color: var(--white) !important; background: var(--green);
+      padding: 10px 16px; border-radius: 3px;
+    }
+    .menu-button { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 11px; border-radius: 3px; font: inherit; }
+    .hero { padding: 94px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .75fr; gap: 70px; align-items: center; }
+    .eyebrow {
+      color: var(--green); text-transform: uppercase; letter-spacing: .17em;
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 {
+      font-family: var(--serif); font-size: clamp(52px, 7vw, 86px);
+      line-height: .99; letter-spacing: -.055em; font-weight: 500;
+      margin: 22px 0 20px; max-width: 760px;
+    }
+    h1 em { color: var(--green); font-weight: 400; }
+    .hero-lede { max-width: 680px; font-size: 18px; color: #4c5d55; line-height: 1.75; }
+    .hero-meta { margin-top: 26px; color: var(--muted); font-size: 13px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px;
+      border: 1px solid var(--green); border-radius: 3px; text-decoration: none;
+      font-size: 13px; font-weight: 750; letter-spacing: .02em;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--green); color: white; }
+    .button.secondary { color: var(--green); background: transparent; }
+    .snapshot {
+      position: relative; background: var(--white); border: 1px solid var(--line);
+      padding: 28px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .snapshot:after {
+      content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%;
+      border: 1px solid #dce5dc; right: -85px; top: -85px;
+      box-shadow: 0 0 0 22px rgba(227,235,228,.35), 0 0 0 44px rgba(227,235,228,.2);
+    }
+    .snapshot-label { position: relative; z-index: 1; font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); font-weight: 800; }
+    .snapshot h2 { position: relative; z-index: 1; font: 500 27px/1.18 var(--serif); margin: 17px 0 23px; max-width: 270px; }
+    .snapshot-row { position: relative; z-index: 1; border-top: 1px solid var(--line); padding: 13px 0; display: flex; justify-content: space-between; gap: 14px; font-size: 12px; }
+    .snapshot-row span:first-child { color: var(--muted); }
+    .snapshot-row strong { font-weight: 700; text-align: right; }
+    .snapshot-note { margin-top: 15px; font-size: 11px; color: var(--muted); position: relative; z-index: 1; }
+    .stat-band { background: var(--green); color: white; padding: 24px 0; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .stat { border-right: 1px solid rgba(255,255,255,.2); padding-right: 16px; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font: 500 31px/1.1 var(--serif); letter-spacing: -.03em; }
+    .stat span { display: block; color: rgba(255,255,255,.72); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-top: 5px; }
+    section { padding: 86px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .section-kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+    h2.section-title { font: 500 clamp(34px, 4vw, 49px)/1.08 var(--serif); letter-spacing: -.04em; margin: 9px 0 0; }
+    .section-intro { max-width: 420px; color: var(--muted); font-size: 14px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+    .about-aside { border-left: 2px solid var(--gold); padding-left: 20px; color: var(--muted); font: italic 20px/1.45 var(--serif); align-self: start; }
+    .about-copy p { margin: 0 0 17px; color: #4c5d55; font-size: 15px; }
+    .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .research-card {
+      background: var(--white); border: 1px solid var(--line); padding: 25px 26px;
+      min-height: 190px; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .research-card:hover, .project-card:hover, .paper:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card-index { color: var(--gold); font: 15px var(--serif); }
+    .research-card h3 { font: 500 24px/1.2 var(--serif); margin: 15px 0 9px; }
+    .research-card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .papers { display: grid; gap: 12px; }
+    .paper {
+      display: grid; grid-template-columns: 52px 1fr auto; gap: 18px; align-items: start;
+      background: var(--white); border: 1px solid var(--line); padding: 23px 25px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .paper-number { color: var(--gold); font: 19px var(--serif); padding-top: 2px; }
+    .paper h3 { font: 500 22px/1.25 var(--serif); margin: 0 0 8px; }
+    .paper p { color: var(--muted); font-size: 12px; margin: 0; }
+    .paper-links { display: flex; flex-direction: column; align-items: end; gap: 9px; min-width: 150px; }
+    .status {
+      display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; padding: 6px 8px; border-radius: 2px;
+      background: var(--green-2); color: var(--green); white-space: nowrap;
+    }
+    .status.review { background: #f2eadf; color: #8b5c31; }
+    .text-link { color: var(--green); font-size: 11px; font-weight: 800; text-decoration: none; border-bottom: 1px solid #9ab0a2; padding-bottom: 2px; }
+    .text-link:hover { color: var(--gold); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .project-card { background: var(--white); border: 1px solid var(--line); padding: 23px; display: flex; flex-direction: column; min-height: 250px; transition: transform .2s ease, box-shadow .2s ease; }
+    .project-type { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .project-card h3 { font: 500 23px/1.18 var(--serif); margin: 13px 0 10px; }
+    .project-card p { color: var(--muted); font-size: 12px; margin: 0 0 20px; }
+    .project-card .text-link { margin-top: auto; align-self: flex-start; }
+    .experience { border-top: 1px solid var(--line); }
+    .experience-row { display: grid; grid-template-columns: 210px 1fr; gap: 35px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .experience-date { color: var(--muted); font-size: 12px; }
+    .experience-main h3 { font: 500 24px/1.2 var(--serif); margin: 0 0 4px; }
+    .experience-main .org { color: var(--green); font-size: 12px; font-weight: 800; }
+    .experience-main p { color: var(--muted); font-size: 13px; margin: 9px 0 0; max-width: 760px; }
+    .education-box { background: var(--paper-2); padding: 29px; display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; }
+    .education-box h3 { font: 500 27px/1.2 var(--serif); margin: 0 0 6px; }
+    .education-box p { margin: 0; color: var(--muted); font-size: 13px; }
+    .grade { text-align: right; }
+    .grade strong { display: block; font: 500 31px/1 var(--serif); color: var(--green); }
+    .grade span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .skill { border: 1px solid var(--line); color: #52645b; padding: 7px 10px; font-size: 11px; background: rgba(255,254,250,.6); }
+    .recognition { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 30px; }
+    .recognition div { border-top: 2px solid var(--gold); padding-top: 13px; color: var(--muted); font-size: 12px; }
+    .recognition strong { display: block; color: var(--ink); font: 500 19px/1.2 var(--serif); margin-bottom: 5px; }
+    .contact {
+      background: var(--green); color: white; padding: 70px 0;
+    }
+    .contact-grid { display: flex; align-items: end; justify-content: space-between; gap: 35px; }
+    .contact .section-kicker { color: #d4b18d; }
+    .contact h2 { font: 500 clamp(38px, 5vw, 58px)/1.05 var(--serif); letter-spacing: -.04em; margin: 10px 0 13px; max-width: 620px; }
+    .contact p { color: rgba(255,255,255,.7); font-size: 14px; margin: 0; }
+    .contact .button { border-color: white; color: white; }
+    .contact .button.primary { background: white; color: var(--green); }
+    footer { padding: 20px 0; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--green); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .snapshot { max-width: 520px; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .paper { grid-template-columns: 38px 1fr; }
+      .paper-links { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; }
+      .navlinks { gap: 14px; }
+      .navlinks a { font-size: 10px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav { min-height: 64px; }
+      .menu-button { display: inline-block; }
+      .navlinks {
+        display: none; position: absolute; left: 0; right: 0; top: 64px;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        padding: 18px 24px 22px; flex-direction: column; align-items: flex-start;
+      }
+      .navlinks.open { display: flex; }
+      .navlinks a { font-size: 11px; }
+      .hero { padding: 64px 0 54px; }
+      h1 { font-size: clamp(49px, 15vw, 70px); }
+      .hero-lede { font-size: 16px; }
+      .stats { grid-template-columns: repeat(2,1fr); row-gap: 22px; }
+      .stat:nth-child(2) { border: 0; }
+      section { padding: 64px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 16px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .research-grid, .project-grid, .recognition { grid-template-columns: 1fr; }
+      .paper { padding: 18px; gap: 12px; }
+      .paper h3 { font-size: 20px; }
+      .experience-row { grid-template-columns: 1fr; gap: 7px; }
+      .education-box { grid-template-columns: 1fr; }
+      .grade { text-align: left; }
+      .contact-grid { display: block; }
+      .contact .hero-actions { margin-top: 24px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Siddhant Agarwal",
+    "jobTitle": "Independent AI Researcher",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Indian Institute of Information Technology Allahabad"
+    },
+    "email": "mailto:siddhant4583agarwal@gmail.com",
+    "sameAs": ["https://github.com/Siddhant-Agarwal4583"]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">Siddhant <span>Agarwal</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Independent AI Researcher · Multimodal AI reliability</div>
+          <h1>Making multimodal AI <em>reliable.</em></h1>
+          <p class="hero-lede">
+            I study whether AI systems that combine text, images, audio, video, and sensors
+            genuinely use each of their inputs and stay grounded in the available evidence.
+            My work tests how these systems behave when inputs are missing, corrupted, misaligned,
+            or contradictory, and how they can recognise when they do not have enough evidence.
+          </p>
+          <p class="hero-meta">B.Tech. in Information Technology · IIIT Allahabad · 2020–2024</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#publications">Explore my research <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/Siddhant-Agarwal4583" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="snapshot" aria-label="Research snapshot">
+          <div class="snapshot-label">Research snapshot</div>
+          <h2>Is the model using all of its evidence?</h2>
+          <div class="snapshot-row"><span>Current focus</span><strong>Multimodal AI reliability</strong></div>
+          <div class="snapshot-row"><span>Methods</span><strong>Mispairing audits · Component tests · Selective prediction</strong></div>
+          <div class="snapshot-row"><span>Long-term goal</span><strong>Reliable embodied agents</strong></div>
+          <p class="snapshot-note">Reliability has to be supported by evidence, not assumed from a benchmark score.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="stat-band">
+      <div class="wrap stats">
+        <div class="stat"><strong>8,094</strong><span>Indian news headlines</span></div>
+        <div class="stat"><strong>5</strong><span>Blinded annotators</span></div>
+        <div class="stat"><strong>94.39</strong><span>Macro-F1 at 75% coverage</span></div>
+        <div class="stat"><strong>2</strong><span>Conference acceptances</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / About</div><h2 class="section-title">Multimodal models should<br>use all their evidence.</h2></div>
+          <p class="section-intro">I combine machine-learning research with software engineering experience to test whether multimodal systems are reliable for the right reasons.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-aside">“A system that ignores one of its senses can cause real harm even when it appears to be working well.”</div>
+          <div class="about-copy">
+            <p>
+              I am an independent AI researcher and a graduate of the Indian Institute of
+              Information Technology Allahabad, where I completed a B.Tech. in Information
+              Technology with Distinction. I graduated with a CGPA of 8.95/10, ranked first
+              in Distributed Systems, and placed among the top four students in Deep Learning.
+            </p>
+            <p>
+              My research focuses on the reliability of multimodal AI systems. I audited a wearable
+              activity-recognition model that combined accelerometer, gyroscope, and ECG data, and
+              found that it could stay accurate even when the gyroscope stream was deliberately
+              mismatched. I have also built executable tests for silent failures in neural-network
+              components, and studied whether language models learn the task or a shortcut by
+              comparing them with blinded human readers. Earlier projects explored multimodal MRI
+              segmentation, object detection, reinforcement learning, and news event extraction.
+            </p>
+            <p>
+              Before focusing on independent research, I worked as a Software Engineer at
+              Wayfair, building backend services, APIs, automation, and reliability tooling
+              for large-scale distributed systems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Research directions</div><h2 class="section-title">Questions about<br>multimodal reliability.</h2></div>
+          <p class="section-intro">As models bring together text, images, audio, video, and sensor data, I want concrete testing methods that make their reliability measurable.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="card-index">01</div>
+            <h3>Is every input actually used?</h3>
+            <p>Telling whether a multimodal model uses each input, rather than taking shortcuts or quietly ignoring weaker signals.</p>
+          </article>
+          <article class="research-card">
+            <div class="card-index">02</div>
+            <h3>Robustness to imperfect inputs</h3>
+            <p>Testing models when inputs are missing, corrupted, misaligned, or contradictory, especially where standard benchmarks hide those failures.</p>
+          </article>
+          <article class="research-card">
+            <div class="card-index">03</div>
+            <h3>Knowing when evidence is not enough</h3>
+            <p>Using uncertainty estimation and selective prediction so a model can ask for more information or defer to a person.</p>
+          </article>
+          <article class="research-card">
+            <div class="card-index">04</div>
+            <h3>Reliable components inside the model</h3>
+            <p>Executable checks that reveal when gates, attention, and fusion components silently fail while overall performance still looks reasonable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Research outputs</div><h2 class="section-title">Selected papers &amp; preprints.</h2></div>
+          <p class="section-intro">Conference and journal statuses are stated explicitly. Preprints are linked separately from their venue status.</p>
+        </div>
+        <div class="papers">
+          <article class="paper">
+            <div class="paper-number">01</div>
+            <div>
+              <h3>High Activity-Recognition Accuracy Can Conceal Sensor Mispairing: A Multimodal Wearable Audit</h3>
+              <p>Audits whether multimodal wearable activity-recognition models use every sensor, showing that a fusion model can keep high accuracy when the gyroscope stream is deliberately mismatched. MMMDA 2026, held with IEEE BigData 2026.</p>
+            </div>
+            <div class="paper-links">
+              <span class="status">Accepted · MMMDA 2026</span>
+              <a class="text-link" href="https://doi.org/10.5281/zenodo.25119481" target="_blank" rel="noopener noreferrer">Read preprint ↗</a>
+            </div>
+          </article>
+          <article class="paper">
+            <div class="paper-number">02</div>
+            <div>
+              <h3>GateCheck: Executable Semantic Contracts for Silent Failures in Learned Gates and Attention Components</h3>
+              <p>Introduces executable checks for component behaviour, connectivity, isolation, and declared invariants in neural gates and attention modules. ICAIN 2026, Paper 1441.</p>
+            </div>
+            <div class="paper-links">
+              <span class="status">Accepted · ICAIN 2026</span>
+              <a class="text-link" href="https://doi.org/10.5281/zenodo.25121764" target="_blank" rel="noopener noreferrer">Read preprint ↗</a>
+            </div>
+          </article>
+          <article class="paper">
+            <div class="paper-number">03</div>
+            <div>
+              <h3>From Distant Labels to Human Consensus: Human-Calibrated Sarcasm Detection for Indian News Headlines</h3>
+              <p>Studies reader-consensus labels, calibration, and confidence-based routing for sarcasm detection in Indian news headlines. ICON 2026, Paper 213.</p>
+            </div>
+            <div class="paper-links">
+              <span class="status">Accepted · ICON 2026</span>
+              <a class="text-link" href="https://doi.org/10.5281/zenodo.25121586" target="_blank" rel="noopener noreferrer">Read preprint ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Selected work</div><h2 class="section-title">Projects &amp; implementations.</h2></div>
+          <p class="section-intro">A selection of research-oriented and applied machine-learning projects, with source repositories where available.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-type">Multimodal medical imaging</div>
+            <h3>Brain-tumour MRI segmentation</h3>
+            <p>A spatial-attention 3D U-Net that combines four MRI modalities for glioma segmentation on BraTS data, later used to test whether its attention components behave as intended.</p>
+            <a class="text-link" href="https://github.com/Siddhant-Agarwal4583/Brain-Tumor-Segmentation" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-type">Natural language processing</div>
+            <h3>Human-aligned sarcasm classification</h3>
+            <p>An Indian-news headline dataset and a selective-prediction pipeline that checks models against blinded human readers and defers uncertain cases.</p>
+            <a class="text-link" href="https://github.com/Siddhant-Agarwal4583/sarcasm-detection" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-type">Natural language processing</div>
+            <h3>Event extraction from news articles</h3>
+            <p>Groups news articles that describe the same event using text pre-processing, document embeddings, and density-based clustering, with clusters checked by reading the articles.</p>
+            <a class="text-link" href="https://github.com/Siddhant-Agarwal4583/NLP_Project" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-type">Computer vision</div>
+            <h3>Multi-architecture vehicle detection</h3>
+            <p>A comparative implementation of HOG+SVM, Faster R-CNN, and YOLOv3, including training, inference, and bounding-box visualisation.</p>
+            <a class="text-link" href="https://github.com/Siddhant-Agarwal4583/Vehicle-detection-and-counting" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-type">Deep learning</div>
+            <h3>Facial emotion recognition</h3>
+            <p>CNN-based emotion classification experiments on FER-2013 and CK+48, with augmentation and evaluation using confusion matrices and ROC analysis.</p>
+            <a class="text-link" href="https://github.com/Siddhant-Agarwal4583/Facial-Emotion-Recognition-FER-2013" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-type">Reinforcement learning</div>
+            <h3>Deep Q-Network Snake agent</h3>
+            <p>A DQN agent using experience replay, epsilon-greedy exploration, and a compact state representation for game-playing.</p>
+            <a class="text-link" href="https://github.com/Siddhant-Agarwal4583/DQN_Agent_Snake_Game" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">05 / Experience &amp; education</div><h2 class="section-title">Research depth.<br>Engineering practice.</h2></div>
+          <p class="section-intro">Experience building dependable software systems informs how I approach reproducibility, testing, and the practical behaviour of machine-learning models.</p>
+        </div>
+        <div class="experience">
+          <div class="experience-row">
+            <div class="experience-date">Jun 2026 – Present</div>
+            <div class="experience-main">
+              <h3>Independent AI Researcher</h3>
+              <div class="org">Multimodal AI reliability</div>
+              <p>Conducting independent research on whether multimodal models use all of their inputs, testing neural components for silent failures, and human-calibrated language classification.</p>
+            </div>
+          </div>
+          <div class="experience-row">
+            <div class="experience-date">Jul 2024 – May 2026</div>
+            <div class="experience-main">
+              <h3>Software Engineer I</h3>
+              <div class="org">Wayfair · Bengaluru</div>
+              <p>Worked on backend services, GraphQL and gRPC APIs, distributed-system observability, automation, database infrastructure, and production reliability.</p>
+            </div>
+          </div>
+          <div class="experience-row">
+            <div class="experience-date">Jan 2024 – Jun 2024</div>
+            <div class="experience-main">
+              <h3>Software Engineering Intern</h3>
+              <div class="org">Wayfair · Bengaluru</div>
+              <p>Contributed to developer-platform tooling, CI/CD automation, reusable service scaffolding, testing, and rollout observability.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:42px">
+          <div class="education-box">
+            <div>
+              <h3>Indian Institute of Information Technology Allahabad</h3>
+              <p>B.Tech. in Information Technology with Distinction · Prayagraj, India · 2020–2024</p>
+              <p style="margin-top:8px">Ranked 1st in Distributed Systems and among the top four students in Deep Learning.</p>
+            </div>
+            <div class="grade"><strong>8.95/10</strong><span>CGPA</span></div>
+          </div>
+          <div class="skills" aria-label="Technical skills">
+            <span class="skill">Python</span><span class="skill">C++</span><span class="skill">Java</span><span class="skill">SQL</span><span class="skill">R</span><span class="skill">PyTorch</span><span class="skill">TensorFlow</span><span class="skill">Hugging Face</span><span class="skill">scikit-learn</span><span class="skill">OpenCV</span><span class="skill">NumPy</span><span class="skill">Pandas</span><span class="skill">Matplotlib</span><span class="skill">Jupyter</span>
+          </div>
+          <div class="recognition">
+            <div><strong>Code Gladiators 2022</strong>Winner (Top Coders), among 356,000+ participants.</div>
+            <div><strong>JEE Advanced</strong>All India Rank 4768.</div>
+            <div><strong>Competitive programming</strong>CodeChef 4-Star · Codeforces Specialist.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-kicker">06 / Contact</div>
+          <h2>Interested in research, collaboration, or thoughtful discussion?</h2>
+          <p>I welcome conversations around multimodal AI reliability, evaluation, and grounded AI systems.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="mailto:siddhant4583agarwal@gmail.com">Email me ↗</a>
+          <a class="button" href="https://github.com/Siddhant-Agarwal4583" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Siddhant Agarwal</span>
+      <div class="footer-links">
+        <a href="mailto:siddhant4583agarwal@gmail.com">Email</a>
+        <a href="https://github.com/Siddhant-Agarwal4583" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navlinks = document.getElementById("navlinks");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navlinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navlinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navlinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
